@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LangGraph Task Agent
 
-## Getting Started
+An AI task assistant built **one step at a time** with LangGraph, LangChain and Google Gemini. The page shows the agent's real graph as a transit map: each station is a step of the graph, and it lights up while it runs.
 
-First, run the development server:
+![The chat page, with the agent's graph drawn as a transit line](docs/images/home.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Where it is now
+
+**Step 1 of 8 is done:** a chat with Gemini that runs through a LangGraph graph. Tools, document search and memory come next: see [PROGRESS](docs/PROGRESS.md).
+
+```
+START → assistant → END
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technology
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| | Used for | Since |
+|---|---|---|
+| **LangGraph** | The agent's steps and their order | Step 1 |
+| **LangChain** | The connection to Gemini, and message types | Step 1 |
+| **Google Gemini** | Understanding and writing | Step 1 |
+| **Next.js, React, TypeScript, Tailwind CSS** | The page and its API | Step 1 |
+| **Qdrant** | Vector database for document search (RAG) | Planned, step 3 |
+| **PostgreSQL** | Memory and tasks | Planned, step 4 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run it
 
-## Learn More
+You need Node.js 22 or newer and a free [Gemini API key](https://aistudio.google.com/app/apikey).
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+cp .env.example .env.local   # then put your key in .env.local
+npm run dev                  # http://localhost:3200
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the tests. They use a fake model, so they need no key |
+| `npm run typecheck` | Checks the types |
+| `npm run lint` | Checks the code style |
+| `npm run build` | Makes the production build |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How the code is organised
 
-## Deploy on Vercel
+```
+src/agent/       The LangGraph agent. It knows nothing about the web page
+  graph.ts         State, nodes and edges. Start reading here
+  model.ts         Which Gemini model
+  stations.ts      Reads the finished graph, to draw the map
+src/app/         The page, and POST /api/chat
+src/components/  The chat and the map
+src/lib/         What the page and the API say to each other
+tests/
+docs/
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [PLANNING](docs/PLANNING.md): the goal and all 8 steps
+- [PROGRESS](docs/PROGRESS.md): what's done and what's next
+- [DECISIONS](docs/DECISIONS.md): why it's built this way
+- [API](docs/API.md): the chat endpoint
+
+## Related
+
+[FlowSync](https://github.com/sadekur/flowSync) has an agent whose loop is written by hand, without a framework. This project builds the same ideas with LangGraph, to compare the two.
