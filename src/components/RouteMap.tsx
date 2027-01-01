@@ -18,13 +18,13 @@ export function RouteMap({ stations, progress }: { stations: Station[]; progress
     <ol aria-label="Steps of the agent" className="flex lg:flex-col">
       {stations.map((station, i) => {
         const { status, ms } = progress[station.id] ?? {};
-        const reached = Boolean(status);
+        const next = stations[i + 1];
         return (
           <li key={station.id} className="relative flex-1 lg:flex-none lg:pb-9 lg:pl-9 lg:last:pb-0">
-            {i > 0 && (
+            {next && (
               <span
                 aria-hidden
-                className={`absolute top-[7px] right-1/2 h-1 w-full lg:top-auto lg:right-auto lg:bottom-[calc(100%-0.5rem)] lg:left-[7px] lg:h-full lg:w-1 ${reached ? "bg-line" : "bg-rule"}`}
+                className={`absolute top-[7px] left-1/2 h-1 w-full lg:top-3 lg:left-[7px] lg:h-full lg:w-1 ${progress[next.id] ? "bg-line" : "bg-rule"}`}
               />
             )}
             <span
