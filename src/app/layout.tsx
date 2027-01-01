@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${overpass.variable} antialiased`}>
-      <body>{children}</body>
+      {/* Some browser extensions add attributes to <body> before React starts. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
